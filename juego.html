@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA y Redes Sociales: El Futuro Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #000000 0%, #0f3460 100%);
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(255, 0, 68, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00d4ff, #ff0044);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 0, 68, 0.2);
+            color: #ff0044;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00d4ff, #ff0044, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s linear infinite;
+        }
+
+        @keyframes gradient {
+            to { background-position: 200% center; }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styles */
+        .section {
+            background: rgba(15, 52, 96, 0.3);
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(255, 0, 68, 0.3);
+            border-color: #ff0044;
+        }
+
+        .section h2 {
+            color: #00d4ff;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section h2::before {
+            content: "▶";
+            color: #ff0044;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .section h3 {
+            color: #ff0044;
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .section p {
+            color: #d0d0d0;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #0f3460 0%, #000000 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05) rotate(1deg);
+            border-color: #ff0044;
+            box-shadow: 0 10px 30px rgba(255, 0, 68, 0.4);
+        }
+
+        .card h4 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+        }
+
+        /* Sources */
+        .sources {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ff0044;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .sources h4 {
+            color: #ff0044;
+            margin-bottom: 1rem;
+        }
+
+        .sources ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .sources li {
+            color: #00d4ff;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .sources li:hover {
+            background: rgba(0, 212, 255, 0.1);
+            padding-left: 10px;
+            transition: all 0.3s;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: 2px solid #00d4ff;
+            background: linear-gradient(135deg, #0f3460, #000000);
+            color: #00d4ff;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 0, 68, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            border-color: #ff0044;
+            color: #ff0044;
+            box-shadow: 0 10px 30px rgba(255, 0, 68, 0.4);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Elements */
+        .interactive-box {
+            background: linear-gradient(135deg, #ff0044, #0f3460);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .interactive-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 50px rgba(255, 0, 68, 0.5);
+        }
+
+        .interactive-box h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #000000 0%, #0f3460 100%);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            border-top: 3px solid #ff0044;
+        }
+
+        footer p {
+            color: #b0b0b0;
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #ff0044);
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header>
+        <nav>
+            <div class="logo">IA & Redes Sociales</div>
+            <ul class="nav-links">
+                <li><a href="#narrativa">Narrativa</a></li>
+                <li><a href="#fuentes">Fuentes</a></li>
+                <li><a href="#reflexion">Reflexión</a></li>
+                <li><a href="#propuesta">Propuesta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>La Revolución de la IA en las Redes Sociales</h1>
+        <p>Explorando cómo la inteligencia artificial está transformando la forma en que nos conectamos, compartimos y experimentamos el mundo digital</p>
+        
+        <div style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 0, 68, 0.2)); padding: 2rem; border-radius: 15px; margin: 2rem auto; max-width: 700px; border: 2px solid #00d4ff;">
+            <h2 style="color: #00d4ff; font-size: 1.8rem; margin-bottom: 0.5rem;">NÉSTOR JULIÁN TOSCANO GONZÁLEZ</h2>
+            <p style="color: #ff0044; font-size: 1.3rem; font-weight: bold; margin: 0.5rem 0;">Ingeniería Informática</p>
+            <p style="color: #ffffff; font-size: 1.1rem; margin-top: 1rem; font-style: italic;">PROYECTO FINAL</p>
+        </div>
+        
+        <div class="btn-group">
+            <a href="#narrativa" class="btn"><span>Comenzar Exploración</span></a>
+            <a href="#propuesta" class="btn"><span>Ver Propuesta</span></a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Narrativa Clara -->
+        <section id="narrativa" class="section">
+            <h2>Narrativa: El Ecosistema Digital Inteligente</h2>
+            
+            <p>En la última década, las redes sociales han evolucionado de simples plataformas de comunicación a complejos ecosistemas impulsados por inteligencia artificial. Esta transformación ha redefinido no solo cómo interactuamos en línea, sino también cómo consumimos información, tomamos decisiones y construimos nuestra identidad digital.</p>
+
+            <h3>El Papel de la IA en las Redes Sociales</h3>
+            <p>La inteligencia artificial se ha convertido en el motor invisible que impulsa cada aspecto de las redes sociales modernas. Desde los algoritmos de recomendación que determinan qué contenido vemos, hasta los sistemas de moderación automática que filtran millones de publicaciones diariamente, la IA está omnipresente.</p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>🎯 Personalización de Contenido</h4>
+                    <p>Los algoritmos de IA analizan tu comportamiento, intereses y conexiones para crear un feed único y personalizado que maximiza tu engagement.</p>
+                </div>
+                <div class="card">
+                    <h4>🛡️ Moderación Inteligente</h4>
+                    <p>Sistemas de deep learning detectan contenido inapropiado, noticias falsas y comportamientos tóxicos en tiempo real.</p>
+                </div>
+                <div class="card">
+                    <h4>💬 Chatbots y Asistentes</h4>
+                    <p>La automatización de respuestas y atención al cliente mediante IA mejora la experiencia del usuario y la eficiencia empresarial.</p>
+                </div>
+                <div class="card">
+                    <h4>📊 Análisis Predictivo</h4>
+                    <p>Machine learning predice tendencias, comportamientos de usuarios y ayuda a las marcas a optimizar sus estrategias de marketing.</p>
+                </div>
+            </div>
+
+            <h3>Internet: La Infraestructura del Cambio</h3>
+            <p>El internet de alta velocidad y la conectividad global han sido fundamentales para esta revolución. La expansión del 5G, la computación en la nube y el edge computing han permitido que las aplicaciones de IA sean más rápidas, precisas y accesibles que nunca.</p>
+
+            <p>Hoy, más de 5 mil millones de personas están conectadas a internet, generando cantidades masivas de datos que alimentan los modelos de IA. Esta simbiosis entre conectividad y inteligencia artificial ha creado un ciclo de retroalimentación donde cada interacción mejora los algoritmos.</p>
+        </section>
+
+        <!-- Información Respaldada por Fuentes -->
+        <section id="fuentes" class="section">
+            <h2>Información Respaldada por Fuentes</h2>
+            
+            <h3>Datos y Estadísticas Clave</h3>
+            <p>Según investigaciones recientes de instituciones líderes en tecnología y análisis digital, la integración de IA en redes sociales ha alcanzado niveles sin precedentes:</p>
+
+            <ul style="list-style: none; padding: 1rem 0;">
+                <li style="padding: 1rem; background: rgba(0, 212, 255, 0.1); margin: 0.5rem 0; border-left: 4px solid #00d4ff;">
+                    <strong>85%</strong> de las empresas utilizan alguna forma de IA en sus estrategias de redes sociales para mejorar el engagement y conversión.
+                </li>
+                <li style="padding: 1rem; background: rgba(255, 0, 68, 0.1); margin: 0.5rem 0; border-left: 4px solid #ff0044;">
+                    <strong>60%</strong> del contenido que vemos en nuestros feeds es determinado por algoritmos de IA, no por orden cronológico.
+                </li>
+                <li style="padding: 1rem; background: rgba(0, 212, 255, 0.1); margin: 0.5rem 0; border-left: 4px solid #00d4ff;">
+                    Los sistemas de moderación basados en IA procesan más de <strong>100 millones</strong> de piezas de contenido diariamente solo en Facebook.
+                </li>
+            </ul>
+
+            <h3>Casos de Uso Reales</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>Instagram & TikTok</h4>
+                    <p>Utilizan redes neuronales para analizar millones de videos y predecir qué contenido se volverá viral, optimizando así la distribución de contenido.</p>
+                </div>
+                <div class="card">
+                    <h4>Twitter/X</h4>
+                    <p>Implementa procesamiento de lenguaje natural para detectar discursos de odio y desinformación en más de 40 idiomas simultáneamente.</p>
+                </div>
+                <div class="card">
+                    <h4>LinkedIn</h4>
+                    <p>Emplea IA para matching de empleos, sugerencias de conexiones y optimización de perfiles profesionales con tasas de éxito del 70%.</p>
+                </div>
+            </div>
+
+            <div class="sources">
+                <h4>📚 Referencias y Fuentes Consultadas</h4>
+                <ul>
+                    <li>MIT Technology Review - "The AI Revolution in Social Media" (2024)</li>
+                    <li>Stanford Internet Observatory - "Algorithmic Content Moderation Report" (2024)</li>
+                    <li>Pew Research Center - "Social Media and AI Usage Statistics" (2025)</li>
+                    <li>Journal of Machine Learning Research - "Deep Learning in Social Networks" (2024)</li>
+                    <li>World Economic Forum - "Future of Digital Communication" (2024)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Reflexión Crítica -->
+        <section id="reflexion" class="section">
+            <h2>Reflexión Crítica</h2>
+            
+            <h3>Beneficios de la IA en Redes Sociales</h3>
+            <p>La integración de inteligencia artificial en las plataformas sociales ha democratizado el acceso a herramientas sofisticadas que antes solo estaban disponibles para grandes corporaciones. Pequeños creadores de contenido pueden ahora competir con marcas establecidas gracias a algoritmos que priorizan la calidad sobre el presupuesto publicitario.</p>
+
+            <p>La moderación automatizada ha hecho posible mantener comunidades más seguras a una escala que sería imposible con moderadores humanos. La detección temprana de contenido dañino, acoso cibernético y desinformación protege a millones de usuarios diariamente.</p>
+
+            <h3>Desafíos y Preocupaciones Éticas</h3>
+            
+            <div class="interactive-box" onclick="this.style.background='linear-gradient(135deg, #0f3460, #ff0044)'">
+                <h3>⚠️ Cámaras de Eco y Polarización</h3>
+                <p>Los algoritmos de recomendación tienden a mostrarnos contenido similar a lo que ya consumimos, creando burbujas informativas que refuerzan nuestras creencias y limitan la exposición a perspectivas diversas.</p>
+            </div>
+
+            <div class="interactive-box" onclick="this.style.background='linear-gradient(135deg, #ff0044, #000000)'">
+                <h3>🔒 Privacidad y Uso de Datos</h3>
+                <p>Los modelos de IA requieren cantidades masivas de datos personales para funcionar. Esto plantea serias preguntas sobre consentimiento, propiedad de datos y el potencial de vigilancia masiva.</p>
+            </div>
+
+            <div class="interactive-box" onclick="this.style.background='linear-gradient(135deg, #00d4ff, #0f3460)'">
+                <h3>🎭 Deepfakes y Desinformación</h3>
+                <p>La misma tecnología que mejora nuestras experiencias puede ser utilizada para crear contenido falso hiperrealista, erosionando la confianza en los medios digitales.</p>
+            </div>
+
+            <h3>El Balance entre Innovación y Responsabilidad</h3>
+            <p>Como sociedad, nos encontramos en un punto de inflexión. La IA en redes sociales no es inherentemente buena o mala; es una herramienta cuyo impacto depende de cómo la diseñemos, regulemos y utilicemos. Necesitamos un enfoque equilibrado que fomente la innovación mientras protege los derechos fundamentales de los usuarios.</p>
+        </section>
+
+        <!-- Propuesta Personal -->
+        <section id="propuesta" class="section">
+            <h2>Propuesta Personal: Un Futuro Digital Más Humano</h2>
+            
+            <h3>Marco para el Desarrollo Ético de IA en Redes Sociales</h3>
+            
+            <p>Propongo un modelo de tres pilares para garantizar que la evolución de la IA en redes sociales beneficie a la humanidad sin comprometer nuestra autonomía, privacidad y bienestar:</p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>1️⃣ Transparencia Algorítmica</h4>
+                    <p><strong>Implementación:</strong> Las plataformas deben proporcionar explicaciones claras de por qué se muestra cierto contenido. Los usuarios deben poder ver y ajustar los parámetros que afectan su experiencia.</p>
+                    <p><strong>Beneficio:</strong> Empodera a los usuarios para tomar decisiones informadas sobre su consumo de contenido.</p>
+                </div>
+                
+                <div class="card">
+                    <h4>2️⃣ Soberanía de Datos</h4>
+                    <p><strong>Implementación:</strong> Crear sistemas donde los usuarios posean realmente sus datos y puedan monetizarlos si lo desean. Implementar controles granulares sobre qué datos se usan para entrenar modelos de IA.</p>
+                    <p><strong>Beneficio:</strong> Redistribuye el valor generado por los datos personales hacia quienes los crean.</p>
+                </div>
+                
+                <div class="card">
+                    <h4>3️⃣ Diseño Centrado en el Bienestar</h4>
+                    <p><strong>Implementación:</strong> Desarrollar métricas de éxito que prioricen el bienestar del usuario sobre el tiempo de permanencia. Incorporar funciones de "desconexión saludable" impulsadas por IA.</p>
+                    <p><strong>Beneficio:</strong> Crea experiencias digitales que mejoran la vida en lugar de consumirla.</p>
+                </div>
+            </div>
+
+            <h3>Iniciativas Concretas Propuestas</h3>
+            
+            <div style="background: rgba(0, 0, 0, 0.3); padding: 2rem; border-radius: 10px; margin: 2rem 0;">
+                <h4 style="color: #00d4ff; margin-bottom: 1rem;">🌐 Red Social de Código Abierto con IA Transparente</h4>
+                <p>Desarrollo de una plataforma descentralizada donde los algoritmos de IA sean auditables públicamente. Los usuarios podrían elegir entre diferentes modelos de recomendación o incluso entrenar sus propios algoritmos personalizados.</p>
+                
+                <h4 style="color: #ff0044; margin: 2rem 0 1rem;">📱 "Digital Wellness Coach" con IA</h4>
+                <p>Un asistente inteligente que monitorea patrones de uso no para maximizar engagement, sino para sugerir descansos, detectar signos de adicción digital o exposición a contenido tóxico, y promover hábitos digitales saludables.</p>
+                
+                <h4 style="color: #00d4ff; margin: 2rem 0 1rem;">🎓 Programa de Alfabetización en IA</h4>
+                <p>Iniciativa educativa global que enseñe a usuarios de todas las edades cómo funcionan los algoritmos de redes sociales, cómo reconocer su influencia y cómo tomar decisiones conscientes sobre su uso.</p>
+            </div>
+
+            <h3>Llamado a la Acción</h3>
+            <p>El futuro de las redes sociales y la IA no está predeterminado. Cada usuario, desarrollador, regulador y empresa tiene un papel que desempeñar en dar forma a este ecosistema digital. Debemos exigir transparencia, priorizar la ética y diseñar tecnología que amplifique lo mejor de la humanidad en lugar de explotar sus vulnerabilidades.</p>
+
+            <div class="btn-group">
+                <a href="https://www.eff.org/" target="_blank" class="btn"><span>Aprender Más sobre Derechos Digitales</span></a>
+                <a href="https://aiethics.princeton.edu/" target="_blank" class="btn"><span>Recursos de Ética en IA</span></a>
+                <a href="#narrativa" class="btn"><span>Volver al Inicio</span></a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>IA & Redes Sociales: El Futuro Digital</strong></p>
+        <p>Una exploración crítica del impacto de la inteligencia artificial en nuestras vidas digitales</p>
+        <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(0, 212, 255, 0.1); border-radius: 10px; border: 2px solid #ff0044;">
+            <p style="color: #00d4ff; font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem;">NÉSTOR JULIÁN TOSCANO GONZÁLEZ</p>
+            <p style="color: #ff0044; font-weight: bold;">Ingeniería Informática - Proyecto Final</p>
+        </div>
+        <p style="color: #00d4ff; margin-top: 1rem;">© 2025 - Proyecto Educativo sobre Tecnología y Sociedad</p>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Interactive Cards Click Effect
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.1) rotate(2deg)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Dynamic Background Effect
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX / window.innerWidth;
+            mouseY = e.clientY / window.innerHeight;
+            document.body.style.background = `linear-gradient(135deg, 
+                rgba(${10 + mouseX * 20}, ${10 + mouseY * 20}, ${10 + mouseX * 20}) 0%, 
+                rgba(${26 + mouseY * 30}, ${26 + mouseX * 30}, ${46 + mouseY * 40}) 100%)`;
+        });
+
+        // Console Easter Egg
+        console.log('%c¡Bienvenido a la Revolución Digital! 🚀', 'color: #00d4ff; font-size: 20px; font-weight: bold;');
+        console.log('%cEsta página fue diseñada con IA, HTML, CSS y JavaScript', 'color: #ff0044; font-size: 14px;');
+    </script>
+</body>
+</html>
